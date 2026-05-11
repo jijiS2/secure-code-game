@@ -20,10 +20,13 @@ def validorder(order: Order):
     net = 0
 
     for item in order.items:
-        if item.type == 'payment':
-            net += item.amount
-        elif item.type == 'product':
-            net -= item.amount * item.quantity
+        if item.amount<0:
+            return 'Invalid Amount'
+        
+        if item.type == 'payment': # 고객이 지불함
+            net += item.amount # 지불 금액
+        elif item.type == 'product': # 고객이 구매함
+            net -= item.amount * item.quantity # 금액 * 수량
         else:
             return "Invalid item type: %s" % item.type
 
